@@ -1,0 +1,45 @@
+name: receipt-314 synthetic clean trial
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: write
+
+concurrency:
+  group: receipt-314-synthetic-clean
+  cancel-in-progress: false
+
+jobs:
+  issue-receipt:
+    if: github.repository == 'jhw7500/jhw-pr-receipt-sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run-id: ${{ steps.writer.outputs.run_id }}
+      check-id: ${{ steps.writer.outputs.check_id }}
+      reused-check: ${{ steps.writer.outputs.reused_check }}
+      prior-receipt: ${{ steps.writer.outputs.prior_receipt }}
+      receipt-sha256: ${{ steps.writer.outputs.receipt_sha256 }}
+      receipt-base64: ${{ steps.writer.outputs.receipt_base64 }}
+      consumer: ${{ steps.writer.outputs.consumer }}
+    steps:
+      - name: Run trusted receipt writer from this main commit
+        id: writer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRUSTED_SCRIPT_URL: https://raw.githubusercontent.com/jhw7500/jhw-pr-receipt-sandbox/${{ github.sha }}/.github/receipt-314-writer.py
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'jhw7500/jhw-pr-receipt-sandbox'
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$GITHUB_SHA" = "$(git ls-remote --exit-code https://github.com/jhw7500/jhw-pr-receipt-sandbox.git refs/heads/main | cut -f1)"
+          curl --fail --silent --show-error --proto '=https' --tlsv1.2 \
+            --location --max-redirs 0 \
+            --output "$RUNNER_TEMP/receipt-314-writer.py" \
+            "$TRUSTED_SCRIPT_URL"
+          chmod 0500 "$RUNNER_TEMP/receipt-314-writer.py"
+          /usr/bin/python3 "$RUNNER_TEMP/receipt-314-writer.py"
