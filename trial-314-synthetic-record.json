@@ -1,0 +1,22 @@
+{
+  "authority_verified": false,
+  "base": "65ec44806aec2ce87e8d4e1a31aa77c523d50dbe",
+  "budget_owner": "fixture-only",
+  "candidate": "6df92b0c7f2a17f8cab9ed05abc797a8ff5fb876",
+  "generation": "dcf36041832b592f28e1f87814992c98101b1b42539acc1f0dd5644779408971",
+  "head": "655e9f16e268436097c58f93f31e4aa08252ccd5",
+  "input_closed": true,
+  "pullRequestDatabaseId": 5946807669,
+  "pullRequestId": "PR_kwDOWbd4os8AAAABYnUVdQ",
+  "refPrefix": "refs/heads/trial/314-update-refs-01/",
+  "repositoryDatabaseId": 1505196194,
+  "repositoryId": "R_kgDOWbd4og",
+  "request": "314-update-refs-01",
+  "reviewer": "fixture-writer",
+  "roster": [
+    "fixture-writer"
+  ],
+  "source": "operator-prepared fixture",
+  "state": "SEALED_CLEAN",
+  "synthetic": true
+}
